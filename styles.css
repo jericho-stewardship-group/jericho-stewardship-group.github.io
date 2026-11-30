@@ -508,12 +508,6 @@ h1 {
   font-size: 14px;
 }
 
-.page-content--team > h2:not(:first-child) {
-  margin-top: 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-
 .director-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -629,6 +623,17 @@ h1 {
   width: auto;
 }
 
+.gallery-controls .gallery-year-filter {
+  display: none;
+}
+
+/* gallery.md uses :has() to filter albums. Hide the filter when :has() is unsupported. */
+@supports selector(:has(*)) {
+  .gallery-controls .gallery-year-filter {
+    display: block;
+  }
+}
+
 .gallery-controls select {
   width: auto;
   min-width: 150px;
@@ -643,10 +648,6 @@ h1 {
 
 .album-card {
   overflow: hidden;
-}
-
-.album-card[hidden] {
-  display: none;
 }
 
 .album-card > summary {
@@ -708,6 +709,10 @@ h1 {
   padding: 18px;
 }
 
+.gallery-photo {
+  min-width: 0;
+}
+
 .page-content .photo-button {
   display: flex;
   flex-direction: column;
@@ -741,6 +746,13 @@ h1 {
   line-height: 1.45;
 }
 
+.photo-original {
+  display: block;
+  width: fit-content;
+  padding: 5px 0;
+  font-size: 12px;
+}
+
 .photo-viewer {
   position: fixed;
   width: min(96vw, 1100px);
@@ -763,6 +775,28 @@ h1 {
   text-align: center;
 }
 
+/* Keep radios keyboard-focusable while hiding them visually. */
+.page-content .viewer-choice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.viewer-choice:not(:checked) + .viewer-panel {
+  display: none;
+}
+
+.viewer-choice:focus-visible + .viewer-panel figure {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .viewer-image {
   display: block;
   width: auto;
@@ -779,13 +813,15 @@ h1 {
   font-size: 14px;
 }
 
-.viewer-close,
-.viewer-prev,
-.viewer-next {
+.page-content .photo-viewer .viewer-close,
+.page-content .photo-viewer .viewer-prev,
+.page-content .photo-viewer .viewer-next {
   position: absolute;
   display: grid;
   width: 42px;
+  min-width: 0;
   height: 42px;
+  padding: 0;
   place-items: center;
   border: 1px solid rgb(255 255 255 / 35%);
   border-radius: 50%;
@@ -810,8 +846,8 @@ h1 {
   right: 10px;
 }
 
-.viewer-prev:disabled,
-.viewer-next:disabled {
+.viewer-prev.is-disabled,
+.viewer-next.is-disabled {
   opacity: 0.35;
   cursor: default;
 }

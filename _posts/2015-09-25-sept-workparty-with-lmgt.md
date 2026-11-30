@@ -4,7 +4,7 @@ permalink: /sept-workparty-with-lmgt/
 date: 2015-09-25 12:00:00 -0700
 ---
 
-The [Lower Mainland Green Team](http://www.meetup.com/the-lower-mainland-green-team) joined us for our September workparty with an additional enthusiastic 17 volunteers. Unfortunately high winds kept us out of the trees as there was still lots of branches falling to the ground so we couldn’t tackle the english ivy.  Instead, we created space around 30 newly planted trees by removing blackberry shoots and roots that came up and could outgrow the native trees if not extracted.
+The [Lower Mainland Green Team](http://www.meetup.com/the-lower-mainland-green-team){: target="_blank" rel="noopener" } joined us for our September workparty with an additional enthusiastic 17 volunteers. Unfortunately high winds kept us out of the trees as there was still lots of branches falling to the ground so we couldn’t tackle the english ivy.  Instead, we created space around 30 newly planted trees by removing blackberry shoots and roots that came up and could outgrow the native trees if not extracted.
 
 Evergreen led us to test water quality in the pond … after a long dry summer.  We’ll post results later.
 

@@ -1,0 +1,6 @@
+<a href="{{ include.url | escape }}" target="_blank" rel="noopener">
+  <figure class="plant-card">
+    <img src="{{ include.image | relative_url }}" width="150" height="150" alt="{{ include.alt | escape }}">
+    <figcaption>{{ include.name | escape }}</figcaption>
+  </figure>
+</a>

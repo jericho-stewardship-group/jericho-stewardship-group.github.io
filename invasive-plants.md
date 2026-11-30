@@ -1,7 +1,6 @@
 ---
 title: "Invasive Plants"
 permalink: /invasive-plants/
-page_class: plants
 ---
 
 Jericho is home to well-known invasive animal species such as bullfrogs. red-eared sliders and grey squirrels\*, but most of the alien invaders in our park are plant species.
@@ -15,80 +14,48 @@ We think of them as “superweeds”. They affect the park in a number of negati
 - Some, like Scotch broom, create an increased fire hazard.
 - Some, like giant hogweed, contain substances that are toxic to people and animals
 
-Below is a gallery of  our invasive plant species. By clicking on the image you’ll be taken to the [E-Flora](http://www.eflora.bc.ca/) website, probably *the* single best resource on the web for learning more about BC’s flora.
+Below is a gallery of  our invasive plant species. By clicking on the image you’ll be taken to the [E-Flora](http://www.eflora.bc.ca/){: target="_blank" rel="noopener" } website, probably *the* single best resource on the web for learning more about BC’s flora.
 
 ## Invasive Plant Gallery
 
-[![]({{ '/assets/website/2015/08/canthistle-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Cirsium%20arvense)
+<div class="plant-grid">
 
-Canada Thistle
+{% include plant-card.html image="/assets/website/2015/08/canthistle-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Cirsium%20arvense" name="Canada Thistle" alt="" %}
 
-[![]({{ '/assets/website/2015/08/CherryLaurelClose-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Prunus%20laurocerasus)
+{% include plant-card.html image="/assets/website/2015/08/CherryLaurelClose-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Prunus%20laurocerasus" name="Cherry Laurel" alt="" %}
 
-Cherry Laurel
+{% include plant-card.html image="/assets/website/2015/08/daphne-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Daphne%20laureola&redblue=Both&lifeform=3" name="Daphne" alt="" %}
 
-[![]({{ '/assets/website/2015/08/daphne-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Daphne%20laureola&redblue=Both&lifeform=3)
+{% include plant-card.html image="/assets/website/2015/08/english-ivy1-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Hedera%20helix" name="English Ivy" alt="" %}
 
-Daphne
+{% include plant-card.html image="/assets/website/2015/08/European-Bittersweet-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Solanum%20dulcamara" name="European Bittersweet" alt="" %}
 
-[![]({{ '/assets/website/2015/08/english-ivy1-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Hedera%20helix)
+{% include plant-card.html image="/assets/website/2015/08/Gianthogweed-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Heracleum%20mantegazzianum" name="Giant Hogweed" alt="" %}
 
-English Ivy
+{% include plant-card.html image="/assets/website/2015/08/hawthorne-150x150.jpg" url="http://linnet.geog.ubc.ca/ShowDBImage/ShowStandard.aspx?index=3256" name="English Hawthorne" alt="" %}
 
-[![]({{ '/assets/website/2015/08/European-Bittersweet-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Solanum%20dulcamara)
+{% include plant-card.html image="/assets/website/2015/08/himblackberry-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Rubus%20armeniacus&redblue=Both&lifeform=4" name="Himalayan Blackberry" alt="" %}
 
-European Bittersweet
+{% include plant-card.html image="/assets/website/2015/08/Holly1-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Ilex%20aquifolium&redblue=Both&lifeform=3" name="English Holly" alt="" %}
 
-[![]({{ '/assets/website/2015/08/Gianthogweed-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Heracleum%20mantegazzianum)
+{% include plant-card.html image="/assets/website/2015/08/jknotweed-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Fallopia%20japonica" name="Japanese Knotweed*" alt="" %}
 
-Giant Hogweed
+{% include plant-card.html image="/assets/website/2015/08/Lanium_silver_beacon-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Lamium%20amplexicaule&redblue=Both&lifeform=7" name="Lamium" alt="" %}
 
-[![]({{ '/assets/website/2015/08/hawthorne-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/ShowDBImage/ShowStandard.aspx?index=3256)
+{% include plant-card.html image="/assets/website/2015/08/morningglory-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Convolvulus%20arvensis&redblue=Both&lifeform=7" name="Morning Glory" alt="" %}
 
-English Hawthorne
+{% include plant-card.html image="/assets/website/2015/08/pic_P_E_Periwinkle-bunch-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Vinca%20minor&redblue=Both&lifeform=7" name="Periwinkle" alt="" %}
 
-[![]({{ '/assets/website/2015/08/himblackberry-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Rubus%20armeniacus&redblue=Both&lifeform=4)
+{% include plant-card.html image="/assets/website/2015/08/ploicemanshelmet-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Impatiens%20glandulifera#39;s%20helmet" name="Policeman’s Helmet" alt="" %}
 
-Himalayan Blackberry
+{% include plant-card.html image="/assets/website/2015/08/purple_loosestrife_flowers.ashx_-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Lythrum%20salicaria" name="Purple Loosestrife*" alt="" %}
 
-[![]({{ '/assets/website/2015/08/Holly1-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Ilex%20aquifolium&redblue=Both&lifeform=3)
+{% include plant-card.html image="/assets/website/2015/08/ridgefield_NWR_common_tansy_at_roadside_08-27-07-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Tanacetum%20vulgare&redblue=Both&lifeform=7" name="Common Tansy" alt="" %}
 
-English Holly
+{% include plant-card.html image="/assets/website/2015/08/scotchb1-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Cytisus%20scoparius" name="Scotch Broom" alt="" %}
 
-[![]({{ '/assets/website/2015/08/jknotweed-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Fallopia%20japonica)
+{% include plant-card.html image="/assets/website/2015/08/yellowflag-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Iris%20pseudacorus" name="Yellow Flag" alt="" %}
 
-Japanese Knotweed\*
+</div>
 
-[![]({{ '/assets/website/2015/08/Lanium_silver_beacon-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Lamium%20amplexicaule&redblue=Both&lifeform=7)
-
-Lamium
-
-[![]({{ '/assets/website/2015/08/morningglory-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Convolvulus%20arvensis&redblue=Both&lifeform=7)
-
-Morning Glory
-
-[![]({{ '/assets/website/2015/08/pic_P_E_Periwinkle-bunch-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Vinca%20minor&redblue=Both&lifeform=7)
-
-Periwinkle
-
-[![]({{ '/assets/website/2015/08/ploicemanshelmet-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Impatiens%20glandulifera#39;s%20helmet)
-
-Policeman’s Helmet
-
-[![]({{ '/assets/website/2015/08/purple_loosestrife_flowers.ashx_-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Lythrum%20salicaria)
-
-Purple Loosestrife\*
-
-[![]({{ '/assets/website/2015/08/ridgefield_NWR_common_tansy_at_roadside_08-27-07-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Tanacetum%20vulgare&redblue=Both&lifeform=7)
-
-Common Tansy
-
-[![]({{ '/assets/website/2015/08/scotchb1-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Cytisus%20scoparius)
-
-Scotch Broom
-
-[![]({{ '/assets/website/2015/08/yellowflag-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Iris%20pseudacorus)
-
-Yellow Flag
-
-\* These species are among the 100 worst in the world, according to the World Conservation Union. To see the entire list and why they were chosen, click [here](http://www.issg.org/worst100_species.html).
+\* These species are among the 100 worst in the world, according to the World Conservation Union. To see the entire list and why they were chosen, click [here](http://www.issg.org/worst100_species.html){: target="_blank" rel="noopener" }.
