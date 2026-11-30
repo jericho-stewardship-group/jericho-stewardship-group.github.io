@@ -43,6 +43,7 @@ function galleryControls() {
   }));
   const dialog = {
     matches: (selector) => selector === ".photo-viewer",
+    closest: () => ({ id: "album-2020-01-01" }),
     querySelector: (selector) => {
       if (selector === ".viewer-choice[checked]") return choices[1];
       assert.equal(selector, ".viewer-choice:checked");
@@ -57,14 +58,22 @@ function galleryControls() {
     document: {
       addEventListener: (type, handler, capture) => {
         if (type === "close") assert.equal(capture, true);
-        listeners[type] = handler;
+        (listeners[type] ||= []).push(handler);
       },
+      getElementById: () => null,
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    },
+    window: {
+      location: new URL("https://jericho.example/gallery/"),
+      history: { replaceState: () => assert.fail("The hash should not change") },
+      addEventListener: () => {},
     },
   });
 
   function key(key, control = null, modifiers = {}) {
     let prevented = false;
-    listeners.keydown({
+    listeners.keydown[0]({
       key,
       target: { closest: (selector) => selector === ".photo-viewer[open]" ? dialog : control },
       preventDefault: () => { prevented = true; },
@@ -75,7 +84,7 @@ function galleryControls() {
   return {
     choices,
     key,
-    close: () => listeners.close({ target: dialog }),
+    close: () => listeners.close.forEach((handler) => handler({ target: dialog })),
     selected: () => selected,
     focused: () => focused,
   };
@@ -116,6 +125,133 @@ test("closing the gallery viewer resets its initial photo", () => {
   assert.equal(gallery.selected(), 1);
 });
 
+function galleryPage(hash) {
+  const listeners = {};
+  const queuedCloses = [];
+  const location = new URL(`https://jericho.example/gallery/${hash}`);
+  const elements = {};
+  const filter = { value: "2019" };
+  const dispatch = (type, target) => (listeners[type] || []).forEach((handler) => handler({ target }));
+
+  function makeAlbum(key, year, photoCount) {
+    const album = {
+      id: `album-${key}`,
+      dataset: { year },
+      open: false,
+      matches: (selector) => selector === ".album-card",
+      closest: (selector) => selector === ".album-card" ? album : null,
+      scrollIntoView: () => {},
+    };
+    elements[album.id] = album;
+    album.viewers = Array.from({ length: photoCount }, (_, initial) => {
+      let checked = initial;
+      const viewer = {
+        open: false,
+        matches: (selector) => selector === ".photo-viewer" || (selector === ".photo-viewer[open]" && viewer.open),
+        closest: (selector) => ({ ".album-card": album, ".photo-viewer[open]": viewer.open ? viewer : null })[selector],
+        querySelector: (selector) => selector === ".viewer-choice:checked" ? choices[checked] : choices[initial],
+        querySelectorAll: () => choices,
+        showModal: () => {
+          viewer.open = true;
+          dispatch("toggle", viewer);
+        },
+        close: () => {
+          viewer.open = false;
+          queuedCloses.push(viewer);
+        },
+        select: (index) => {
+          checked = index;
+          dispatch("change", choices[index]);
+        },
+      };
+      const choices = Array.from({ length: photoCount }, (_, index) => ({
+        get checked() { return checked === index; },
+        set checked(value) { if (value) checked = index; },
+        matches: (selector) => selector === ".viewer-choice",
+        closest: (selector) => viewer.closest(selector),
+      }));
+      const photo = {
+        id: `${album.id}-photo-${initial + 1}`,
+        matches: (selector) => selector === ".gallery-photo",
+        closest: album.closest,
+        querySelector: () => viewer,
+      };
+      elements[photo.id] = photo;
+      return viewer;
+    });
+    return album;
+  }
+
+  const albumA = makeAlbum("2020-01-01", "2020", 2);
+  const albumB = makeAlbum("2019-01-01", "2019", 1);
+  const viewers = [...albumA.viewers, ...albumB.viewers];
+  vm.runInNewContext(script, {
+    document: {
+      addEventListener: (type, handler) => { (listeners[type] ||= []).push(handler); },
+      getElementById: (id) => id === "gallery-year" ? filter : elements[id] || null,
+      querySelector: (selector) => {
+        assert.equal(selector, ".photo-viewer[open]");
+        return viewers.find((viewer) => viewer.open) || null;
+      },
+      querySelectorAll: (selector) => {
+        assert.equal(selector, ".photo-viewer[open]");
+        return viewers.filter((viewer) => viewer.open);
+      },
+    },
+    window: {
+      location,
+      history: { replaceState: (state, title, url) => { location.href = new URL(url, location).href; } },
+      addEventListener: (type, handler) => { (listeners[type] ||= []).push(handler); },
+    },
+  });
+
+  return {
+    albumA,
+    albumB,
+    filter,
+    location,
+    navigate: (fragment) => {
+      location.hash = fragment;
+      dispatch("hashchange");
+      while (queuedCloses.length) dispatch("close", queuedCloses.shift());
+    },
+    close: (viewer) => {
+      viewer.close();
+      while (queuedCloses.length) dispatch("close", queuedCloses.shift());
+    },
+  };
+}
+
+test("gallery direct links open albums and photos and keep the hash in sync", () => {
+  const page = galleryPage("#album-2020-01-01-photo-2");
+  const [first, second] = page.albumA.viewers;
+  assert.equal(page.filter.value, "all");
+  assert.equal(page.albumA.open, true);
+  assert.equal(first.open, false);
+  assert.equal(second.open, true);
+
+  second.select(0);
+  assert.equal(page.location.hash, "#album-2020-01-01-photo-1");
+  page.close(second);
+  assert.equal(page.location.hash, "#album-2020-01-01");
+
+  page.navigate("#album-2020-01-01-photo-1");
+  page.navigate("#album-2020-01-01-photo-2");
+  assert.equal(first.open, false);
+  assert.equal(second.open, true);
+  assert.equal(page.location.hash, "#album-2020-01-01-photo-2");
+
+  page.navigate("#album-2019-01-01");
+  assert.equal(second.open, false);
+  assert.equal(page.albumB.open, true);
+  assert.equal(page.location.hash, "#album-2019-01-01");
+
+  page.navigate("#album-2020-01-01-photo-1");
+  page.navigate("");
+  assert.equal(first.open, false);
+  assert.equal(page.location.hash, "");
+});
+
 test("gallery albums have valid dates in newest-first order", () => {
   for (const [index, album] of albums.entries()) {
     assert.match(album.date, /^\d{4}-\d{2}-\d{2}$/, album.title);
@@ -150,15 +286,18 @@ test("gallery photos do not inherit the following album's heading", () => {
 test("rendered pages provide static cards and gallery controls", (t) => {
   const destination = buildSite(t);
   const gallery = fs.readFileSync(path.join(destination, "gallery/index.html"), "utf8");
-  const cards = [...gallery.matchAll(/<details class="album-card"[^>]*>([\s\S]*?)<\/details>/g)];
+  const cards = [...gallery.matchAll(/<details class="album-card" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
   assert.equal(cards.length, albums.length);
 
-  for (const [index, card] of cards.entries()) {
+  for (const [index, [, albumId, cardHtml]] of cards.entries()) {
     const album = albums[index];
-    const buttons = [...card[1].matchAll(/<button class="photo-button"[^>]*>/g)].map((match) => match[0]);
+    assert.equal(albumId, `album-${album.key}`);
+    const photoIds = [...cardHtml.matchAll(/<div class="gallery-photo" id="([^"]+)">/g)].map((match) => match[1]);
+    assert.deepEqual(photoIds, album.photos.map((photo, position) => `${albumId}-photo-${position + 1}`));
+    const buttons = [...cardHtml.matchAll(/<button class="photo-button"[^>]*>/g)].map((match) => match[0]);
     const labels = buttons.map((button) => button.match(/\baria-label="([^"]*)"/)[1]);
-    const originals = [...card[1].matchAll(/<a class="photo-original"[^>]*>/g)].map((match) => match[0]);
-    const dialogs = [...card[1].matchAll(/<dialog class="photo-viewer" id="([^"]+)"[^>]*>([\s\S]*?)<\/dialog>/g)];
+    const originals = [...cardHtml.matchAll(/<a class="photo-original"[^>]*>/g)].map((match) => match[0]);
+    const dialogs = [...cardHtml.matchAll(/<dialog class="photo-viewer" id="([^"]+)"[^>]*>([\s\S]*?)<\/dialog>/g)];
     assert.equal(labels.length, album.photos.length, album.title);
     assert.equal(originals.length, album.photos.length, album.title);
     originals.forEach((original) => assert.match(original, /\baria-label="Open image:/));
@@ -200,7 +339,7 @@ test("rendered pages provide static cards and gallery controls", (t) => {
     const count = albums.filter((album) => album.year === year).length;
     assert.ok(gallery.includes(`.gallery:has(#gallery-year option[value="${year}"]:checked) .album-card:not([data-year="${year}"])`));
     assert.ok(gallery.includes(`<option value="${year}">${year} (${count} album${count === 1 ? "" : "s"})</option>`));
-    assert.equal([...gallery.matchAll(new RegExp(`<details class="album-card" data-year="${year}">`, "g"))].length, count);
+    assert.equal([...gallery.matchAll(new RegExp(`<details class="album-card" id="album-\\d{4}-\\d{2}-\\d{2}" data-year="${year}">`, "g"))].length, count);
   }
   assert.ok(gallery.includes('src="/preview/assets/gallery.js"'));
 

@@ -13,7 +13,7 @@ A Jekyll recreation of the Jericho Stewardship Group website, published with Git
 - `assets/website/` contains the local images and documents from the source site.
 - `favicon.ico` contains the site favicon.
 - `styles.css` contains the responsive site styles.
-- `assets/gallery.js` adds arrow-key navigation and resets the Gallery viewer to the thumbnail that opened it.
+- `assets/gallery.js` adds arrow-key navigation, resets the Gallery viewer to the thumbnail that opened it, and handles direct links.
 - `_config.yml` contains the Jekyll and GitHub Pages settings.
 
 Edit the relevant Markdown file to update page content. Each page has YAML front matter with a title and permalink. Add blog posts as `_posts/YYYY-MM-DD-title.md`. For each plant, add a `plant-card.html` include inside a `plant-grid`. Set `image` to a 150-by-150 image path, `url` to its external link, `name` to its caption, and `alt` to image text or an empty string. For each director, add a `<section class="director-card" markdown="1">` inside `director-grid`, with the name heading, role, and biography inside the section. For a Markdown link that should open in a new tab, add `{: target="_blank" rel="noopener" }` immediately after the link.
@@ -25,6 +25,10 @@ Give Markdown images their intrinsic dimensions, for example `![Description](/im
 Each work party has its own album (an expandable section) on the Gallery page. Add the photos and one album entry; no changes to `gallery.md` are needed.
 
 The gallery uses HTML dialogs for photos and CSS for the year filter. If a thumbnail does not open, select **Open image** below it to view the full-size photo. Browsers without the CSS year filter show all albums. The year options include album counts. Use the previous and next controls or the arrow keys to navigate photos. With JavaScript enabled, the viewer resets to the thumbnail that opened it when closed. Without JavaScript, reopening a thumbnail shows the last photo viewed in that viewer.
+
+Each album and photo has a direct link, for example `/gallery/#album-2023-04-01` or `/gallery/#album-2023-04-01-photo-3`. The link uses the album `key` and the photo position in the album, so reordering photos changes their links. With JavaScript enabled, a link opens the album or the photo viewer and shows all years if the year filter hides the album. The address bar shows the link for the open album or photo. Without JavaScript, most browsers open the linked album and scroll to the linked photo, but do not open the viewer.
+
+Each album and photo has a direct link, for example `/gallery/#album-2023-04-01` or `/gallery/#album-2023-04-01-photo-3`. The link uses the album `key` and the photo position in the album, so reordering photos changes their links. With JavaScript enabled, a link opens the album or photo viewer, shows all years if the year filter hides the album, and the address bar shows the link for the open album or photo. Without JavaScript, most browsers open the linked album and scroll to the linked photo, but do not open the viewer.
 
 ### Normal usage
 
