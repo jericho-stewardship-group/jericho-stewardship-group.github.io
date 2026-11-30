@@ -80,23 +80,38 @@ test("internal and non-web links keep their existing targets", () => {
   assert.ok(links.every((link) => link.rels.size === 0));
 });
 
-test("gallery viewer updates image dimensions when changing photos", () => {
+function runGalleryScript(hash = "") {
   const image = {};
   const caption = {};
   const listeners = {};
   const previous = { addEventListener: (event, handler) => { listeners.previous = handler; } };
   const next = { addEventListener: (event, handler) => { listeners.next = handler; } };
   const photos = [
-    { dataset: { fullSrc: "/wide.jpg", width: "1200", height: "800", alt: "Wide" } },
-    { dataset: { fullSrc: "/tall.jpg", width: "600", height: "900", alt: "Tall" } },
+    { id: "album-2020-01-01-photo-1", dataset: { fullSrc: "/wide.jpg", width: "1200", height: "800", alt: "Wide" } },
+    { id: "album-2020-01-01-photo-2", dataset: { fullSrc: "/tall.jpg", width: "600", height: "900", alt: "Tall" } },
   ];
-  const album = { querySelectorAll: () => photos };
-  photos.forEach((photo) => { photo.closest = () => album; });
+  const album = {
+    id: "album-2020-01-01",
+    dataset: { year: "2020" },
+    hidden: true,
+    open: false,
+    querySelectorAll: () => photos,
+    addEventListener: () => {},
+    closest: () => album,
+    scrollIntoView: () => {},
+  };
+  photos.forEach((photo) => {
+    photo.closest = () => album;
+    photo.matches = (selector) => selector === ".photo-button";
+  });
   const list = {
     querySelectorAll: () => [album],
     addEventListener: (event, handler) => { listeners.open = handler; },
   };
+  const filter = { value: "2021", addEventListener: () => {} };
+  const status = {};
   const dialog = {
+    open: false,
     querySelector: (selector) => ({
       ".viewer-image": image,
       ".viewer-caption": caption,
@@ -104,20 +119,35 @@ test("gallery viewer updates image dimensions when changing photos", () => {
       ".viewer-next": next,
     })[selector],
     showModal: () => {
+      dialog.open = true;
       assert.equal(image.width, 1200);
       assert.equal(image.height, 800);
       assert.equal(image.src, "/wide.jpg");
     },
     addEventListener: () => {},
   };
+  const elements = Object.fromEntries([album, ...photos].map((element) => [element.id, element]));
   const document = {
     querySelector: (selector) => ({
       "#album-list": list,
+      "#gallery-year": filter,
+      "#gallery-status": status,
       "#photo-viewer": dialog,
     })[selector] || null,
     querySelectorAll: () => [],
+    getElementById: (id) => elements[id] || null,
   };
-  vm.runInNewContext(script, { document, window: { location: new URL(baseUrl) } });
+  const location = new URL(`${baseUrl}${hash}`);
+  const history = { replaceState: (state, title, url) => { location.href = new URL(url, location).href; } };
+  vm.runInNewContext(script, {
+    document,
+    window: { location, history, addEventListener: () => {} },
+  });
+  return { album, caption, dialog, filter, image, listeners, location, next, photos, previous, status };
+}
+
+test("gallery viewer updates image dimensions when changing photos", () => {
+  const { image, listeners, next, photos, previous } = runGalleryScript();
 
   listeners.open({ target: { closest: () => photos[0] } });
   listeners.next();
@@ -127,6 +157,20 @@ test("gallery viewer updates image dimensions when changing photos", () => {
   assert.equal(image.src, "/tall.jpg");
   assert.equal(previous.disabled, false);
   assert.equal(next.disabled, true);
+});
+
+test("gallery opens the album and photo named in the URL hash", () => {
+  const { album, dialog, filter, image, listeners, location, status } = runGalleryScript("#album-2020-01-01-photo-1");
+
+  assert.equal(filter.value, "all");
+  assert.equal(album.hidden, false);
+  assert.equal(status.textContent, "1 photo album");
+  assert.equal(album.open, true);
+  assert.equal(dialog.open, true);
+  assert.equal(image.src, "/wide.jpg");
+
+  listeners.next();
+  assert.equal(location.hash, "#album-2020-01-01-photo-2");
 });
 
 test("gallery albums have valid dates in newest-first order", () => {
@@ -163,11 +207,14 @@ test("gallery photos do not inherit the following album's heading", () => {
 test("rendered gallery names photos distinctly and retains the homepage photos", (t) => {
   const destination = buildSite(t);
   const gallery = fs.readFileSync(path.join(destination, "gallery/index.html"), "utf8");
-  const cards = [...gallery.matchAll(/<details class="album-card"[^>]*>([\s\S]*?)<\/details>/g)];
+  const cards = [...gallery.matchAll(/<details class="album-card" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
   assert.equal(cards.length, albums.length);
 
   for (const [index, card] of cards.entries()) {
-    const labels = [...card[1].matchAll(/<button class="photo-button"[^>]*\baria-label="([^"]*)"/g)]
+    assert.equal(card[1], `album-${albums[index].key}`);
+    const photoIds = [...card[2].matchAll(/<button class="photo-button" id="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(photoIds, albums[index].photos.map((photo, position) => `${card[1]}-photo-${position + 1}`));
+    const labels = [...card[2].matchAll(/<button class="photo-button"[^>]*\baria-label="([^"]*)"/g)]
       .map((match) => match[1]);
     assert.equal(labels.length, albums[index].photos.length, albums[index].title);
     assert.equal(new Set(labels).size, labels.length, albums[index].title);

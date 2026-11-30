@@ -14,6 +14,7 @@ A Jekyll recreation of the Jericho Stewardship Group website, published with Git
 - `favicon.ico` contains the site favicon.
 - `styles.css` contains the responsive site styles.
 - `assets/site.js` enhances plant galleries, director cards, and the Gallery photo viewer. It opens external web links in new tabs.
+- Each Gallery album and photo has a direct link, for example `/gallery/#album-2023-04-01` or `/gallery/#album-2023-04-01-photo-3`. The link uses the album `key` and the photo's position in the album, so reordering photos changes their links. The address bar shows the link for the open album or photo.
 - `_config.yml` contains the Jekyll and GitHub Pages settings.
 
 Edit the relevant Markdown file to update page content. Each page has YAML front matter with a title and permalink. Add blog posts as `_posts/YYYY-MM-DD-title.md`.

@@ -21,7 +21,7 @@ permalink: /gallery/
 
 <div class="album-list" id="album-list">
   {% for album in site.data.gallery.albums %}
-  <details class="album-card" data-year="{{ album.year }}">
+  <details class="album-card" id="album-{{ album.key }}" data-year="{{ album.year }}">
     <summary>
       <img class="album-cover" src="{{ album.photos.first.thumb | relative_url }}" width="{{ album.photos.first.width }}" height="{{ album.photos.first.height }}" alt="" loading="lazy">
       <span class="album-summary">
@@ -31,7 +31,7 @@ permalink: /gallery/
     </summary>
     <div class="album-photos" role="group" aria-label="Photos from {{ album.title | escape }}">
       {% for photo in album.photos %}
-      <button class="photo-button" type="button" data-full-src="{{ photo.full | relative_url }}" data-width="{{ photo.width }}" data-height="{{ photo.height }}" data-alt="{{ photo.alt | escape }}" data-caption="{{ photo.caption | escape }}" aria-label="View photo {{ forloop.index }} of {{ forloop.length }}: {{ photo.caption | default: album.title | escape }}">
+      <button class="photo-button" id="album-{{ album.key }}-photo-{{ forloop.index }}" type="button" data-full-src="{{ photo.full | relative_url }}" data-width="{{ photo.width }}" data-height="{{ photo.height }}" data-alt="{{ photo.alt | escape }}" data-caption="{{ photo.caption | escape }}" aria-label="View photo {{ forloop.index }} of {{ forloop.length }}: {{ photo.caption | default: album.title | escape }}">
         <img src="{{ photo.thumb | relative_url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="" loading="lazy">
         {% if photo.caption != "" %}
         <span>{{ photo.caption | escape }}</span>

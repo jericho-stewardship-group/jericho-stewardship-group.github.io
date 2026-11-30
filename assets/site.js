@@ -94,7 +94,7 @@ function initializeGallery() {
   let currentPhotos = [];
   let currentIndex = 0;
 
-  filter?.addEventListener("change", () => {
+  function applyFilter() {
     const year = filter.value;
     let visibleCount = 0;
     albums.forEach((album) => {
@@ -103,7 +103,51 @@ function initializeGallery() {
       if (visible) visibleCount++;
     });
     status.textContent = `${visibleCount} photo ${visibleCount === 1 ? "album" : "albums"}`;
+  }
+
+  filter?.addEventListener("change", applyFilter);
+
+  function setHash(id) {
+    const { pathname, search } = window.location;
+    window.history.replaceState(null, "", `${pathname}${search}${id ? `#${id}` : ""}`);
+  }
+
+  function currentHashId() {
+    try {
+      return decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return "";
+    }
+  }
+
+  // Keep the URL pointing at the open album so visitors can copy a direct link.
+  albums.forEach((album) => {
+    album.addEventListener("toggle", () => {
+      const inAlbum = currentHashId() === album.id || currentHashId().startsWith(`${album.id}-photo-`);
+      if (album.open && !inAlbum) setHash(album.id);
+      if (!album.open && inAlbum) setHash("");
+    });
   });
+
+  function openFromHash() {
+    const id = currentHashId();
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    const album = target.closest(".album-card");
+    if (!albums.includes(album)) return;
+
+    if (album.hidden && filter) {
+      filter.value = "all";
+      applyFilter();
+    }
+    album.open = true;
+    if (target === album) {
+      if (dialog?.open) dialog.close();
+      album.scrollIntoView();
+    } else if (target.matches(".photo-button")) {
+      openPhoto(target);
+    }
+  }
 
   function showPhoto(index) {
     currentIndex = index;
@@ -115,16 +159,28 @@ function initializeGallery() {
     caption.textContent = photo.dataset.caption || photo.dataset.alt || "";
     previousButton.disabled = currentIndex === 0;
     nextButton.disabled = currentIndex === currentPhotos.length - 1;
+    if (photo.id) setHash(photo.id);
+  }
+
+  function openPhoto(button) {
+    if (!dialog || !image || !caption) return;
+    currentPhotos = [...button.closest(".album-card").querySelectorAll(".photo-button")];
+    showPhoto(currentPhotos.indexOf(button));
+    if (!dialog.open) dialog.showModal();
   }
 
   list.addEventListener("click", (event) => {
     const button = event.target.closest(".photo-button");
-    if (!button || !dialog || !image || !caption) return;
-
-    currentPhotos = [...button.closest(".album-card").querySelectorAll(".photo-button")];
-    showPhoto(currentPhotos.indexOf(button));
-    dialog.showModal();
+    if (button) openPhoto(button);
   });
+
+  dialog?.addEventListener("close", () => {
+    const album = currentPhotos[currentIndex]?.closest(".album-card");
+    if (album?.id) setHash(album.id);
+  });
+
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 
   closeButton?.addEventListener("click", () => dialog.close());
   previousButton?.addEventListener("click", () => {
