@@ -13,16 +13,18 @@ A Jekyll recreation of the Jericho Stewardship Group website, published with Git
 - `assets/website/` contains the local images and documents from the source site.
 - `favicon.ico` contains the site favicon.
 - `styles.css` contains the responsive site styles.
-- `assets/site.js` enhances plant galleries, director cards, and the Gallery photo viewer. It opens external web links in new tabs.
+- `assets/gallery.js` adds arrow-key navigation and resets the Gallery viewer to the thumbnail that opened it.
 - `_config.yml` contains the Jekyll and GitHub Pages settings.
 
-Edit the relevant Markdown file to update page content. Each page has YAML front matter with a title and permalink. Add blog posts as `_posts/YYYY-MM-DD-title.md`.
+Edit the relevant Markdown file to update page content. Each page has YAML front matter with a title and permalink. Add blog posts as `_posts/YYYY-MM-DD-title.md`. For each plant, add a `plant-card.html` include inside a `plant-grid`. Set `image` to a 150-by-150 image path, `url` to its external link, `name` to its caption, and `alt` to image text or an empty string. For each director, add a `<section class="director-card" markdown="1">` inside `director-grid`, with the name heading, role, and biography inside the section. For a Markdown link that should open in a new tab, add `{: target="_blank" rel="noopener" }` immediately after the link.
 
 Give Markdown images their intrinsic dimensions, for example `![Description](/image.jpg){: width="300" height="200" }`. For gallery photos, `width` and `height` in `_data/gallery.json` must match both the thumbnail and full-size image dimensions. If either field is missing from a new or changed photo entry, the photo validator resizes the affected images and saves both dimensions (see [Photo validation](#photo-validation)). A page with a `hero_image` also needs `hero_image_width` and `hero_image_height` in its front matter.
 
 ## Add work-party photos to the gallery
 
 Each work party has its own album (an expandable section) on the Gallery page. Add the photos and one album entry; no changes to `gallery.md` are needed.
+
+The gallery uses HTML dialogs for photos and CSS for the year filter. If a thumbnail does not open, select **Open image** below it to view the full-size photo. Browsers without the CSS year filter show all albums. The year options include album counts. Use the previous and next controls or the arrow keys to navigate photos. With JavaScript enabled, the viewer resets to the thumbnail that opened it when closed. Without JavaScript, reopening a thumbnail shows the last photo viewed in that viewer.
 
 ### Normal usage
 
@@ -58,7 +60,7 @@ Use GitHub in a web browser to add photos and ask a maintainer to publish them. 
    },
    ```
 
-   Use the work-party date in `YYYY-MM-DD` format for both `key` and `date`, and use the year as a string. Each `thumb` and `full` path must match an uploaded file exactly; both can point to the same photo. Describe each image in `alt`; use `""` if you do not want a visible caption. You can omit `width` and `height` to request automatic resizing and dimension repair. If included, use the actual saved photo dimensions in pixels. Put a backslash before any double quote within your text, for example `\"`.
+   Use the work-party date in `YYYY-MM-DD` format for both `key` and `date`, and use the year as a string. Each `thumb` and `full` path must match an uploaded file exactly; both can point to the same photo.    Describe each image in `alt`. Use `""` for `caption` to hide the thumbnail caption; the viewer displays `alt` instead. You can omit `width` and `height` to request automatic resizing and dimension repair. If included, use the actual saved photo dimensions in pixels. Put a backslash before any double quote within your text, for example `\"`.
 
    Keep albums in newest-first date order. For an older event, insert the new album before the first album with an earlier date. If it belongs at the very end, add a comma after the previous album and remove the comma after the new one.
 6. Select **Commit changes** and commit the edit to the same branch as the photos. Check that the branch contains both the uploaded photos and the gallery edit.
@@ -71,7 +73,7 @@ Use these steps if you have a local checkout of the repository.
 
 1. Choose the photos to share. Save them with lowercase, hyphen-separated filenames in an existing gallery folder, or a new folder such as `assets/website/work-party-2026-11-21/` or `assets/website/2026/11/work-party-2026-11-21/`. In the nested layout, the year and month must match the event date.
 2. Open `_data/gallery.json`. Add a new object at the start of the `albums` array for the latest work party. Keep all albums in newest-first order by `date`. Use the work-party date in `YYYY-MM-DD` format for both `key` and `date`, and its four-digit year as a string for `year`. Give the album a readable `title` and a short `description` of the work.
-3. Add one object to the album's `photos` array for each photo. Use a site-root path starting with `/assets/website/` for `thumb` and `full`. The same image can serve both purposes, as in the example below. Omit `width` and `height` to request resizing; if included, use the saved image's actual pixel dimensions, not the original camera image's dimensions. Add descriptive `alt` text and a visible `caption`, or use `""` for no caption. Put the cover photo first.
+3. Add one object to the album's `photos` array for each photo. Use a site-root path starting with `/assets/website/` for `thumb` and `full`. The same image can serve both purposes, as in the example below. Omit `width` and `height` to request resizing; if included, use the saved image's actual pixel dimensions, not the original camera image's dimensions. Add descriptive `alt` text. Use a non-empty `caption` for the thumbnail caption, or `""` to hide it; the viewer displays `alt` when the caption is empty. Put the cover photo first.
 4. Run `node scripts/validate-gallery.js --repair` (see [Photo validation](#photo-validation)), then preview the site with `./scripts/preview.sh` (see [Local preview](#local-preview)). Open <http://localhost:4000/gallery/>. Check the new section, its cover, captions, and year filter. Open each photo and check the full-size viewer and next/previous controls.
 5. Include the new image files and `_data/gallery.json` together when publishing the update. The GitHub Pages deployment runs after the changes reach `main`.
 

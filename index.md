@@ -33,7 +33,7 @@ Join us for one of our stewardship sessions to help us restore areas of the park
     <p><strong>Sunday, November 1, from 9:30 am–12:30 pm.</strong></p>
     <p class="event-note">The listed date has passed. See the Volunteer page for current opportunities.</p>
   </div>
-  <a class="button" href="https://www.meetup.com/vancouver-environment-meetup/events/317185809/?utm_medium=referral&amp;utm_campaign=share-btn_savedevents_share_modal&amp;utm_source=link&amp;utm_version=v2&amp;member_id=234255682">Original event listing <span aria-hidden="true">&rarr;</span></a>
+  <a class="button" href="https://www.meetup.com/vancouver-environment-meetup/events/317185809/?utm_medium=referral&amp;utm_campaign=share-btn_savedevents_share_modal&amp;utm_source=link&amp;utm_version=v2&amp;member_id=234255682" target="_blank" rel="noopener">Original event listing <span aria-hidden="true">&rarr;</span></a>
 </section>
 
 <section aria-labelledby="volunteer-photos-title">

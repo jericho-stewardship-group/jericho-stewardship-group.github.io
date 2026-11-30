@@ -3,7 +3,7 @@ title: "Volunteer"
 permalink: /volunteer/
 ---
 
-Our 2026 volunteer season is over! Thank you to everyone who helped. Check back soon for the 2027 season. [Find upcoming work parties on Meetup](https://www.meetup.com/vancouver-environment-meetup)
+Our 2026 volunteer season is over! Thank you to everyone who helped. Check back soon for the 2027 season. [Find upcoming work parties on Meetup](https://www.meetup.com/vancouver-environment-meetup){: target="_blank" rel="noopener" }
 
 ![]({{ '/assets/website/2025/01/IMG_6780-scaled.jpg' | relative_url }}){: width="2560" height="1920" }
 
@@ -27,7 +27,7 @@ January 18, February 8, March 8, April 12, May 17, June 7, July 12, August 9, Se
 
 The published work party was **Sunday, November 1, from 9:30 am – 12:30 pm.**
 
-[Archived event details](https://www.meetup.com/vancouver-environment-meetup/events/317185809/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link&utm_version=v2&member_id=234255682)
+[Archived event details](https://www.meetup.com/vancouver-environment-meetup/events/317185809/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link&utm_version=v2&member_id=234255682){: target="_blank" rel="noopener" }
 
 ![]({{ '/assets/website/2025/01/IMG_4157-scaled.jpg' | relative_url }}){: width="1920" height="2560" }
 

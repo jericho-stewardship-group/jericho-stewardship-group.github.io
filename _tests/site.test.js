@@ -6,9 +6,8 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
-const script = fs.readFileSync(path.join(__dirname, "../assets/site.js"), "utf8");
+const script = fs.readFileSync(path.join(__dirname, "../assets/gallery.js"), "utf8");
 const albums = require("../_data/gallery.json").albums;
-const baseUrl = "https://jericho.example/native-plants/";
 
 function buildSite(t) {
   const root = path.resolve(__dirname, "..");
@@ -25,108 +24,96 @@ function buildSite(t) {
   return destination;
 }
 
-function makeLink(href, target = "", relations = []) {
-  const url = new URL(href, baseUrl);
-  const rels = new Set(relations);
-  return {
-    protocol: url.protocol,
-    origin: url.origin,
-    target,
-    rels,
-    relList: { add: (...tokens) => tokens.forEach((token) => rels.add(token)) },
-  };
+function findHtmlFiles(directory) {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) return findHtmlFiles(file);
+    return entry.isFile() && entry.name.endsWith(".html") ? [file] : [];
+  });
 }
 
-function runSiteScript(links) {
-  const document = {
-    querySelector: () => null,
-    querySelectorAll: (selector) => {
-      assert.equal(selector, "a[href]");
-      return links;
-    },
-  };
-  vm.runInNewContext(script, { document, window: { location: new URL(baseUrl) } });
-}
-
-test("external web links open in new tabs and retain existing relationships", () => {
-  const links = [
-    makeLink("https://example.org/", "_self", ["nofollow"]),
-    makeLink("http://example.org/"),
-    makeLink("//example.org/plants"),
-    makeLink("https://jericho.example:8443/"),
-  ];
-
-  runSiteScript(links);
-
-  for (const link of links) {
-    assert.equal(link.target, "_blank");
-    assert.ok(link.rels.has("noopener"));
-  }
-  assert.ok(links[0].rels.has("nofollow"));
-});
-
-test("internal and non-web links keep their existing targets", () => {
-  const links = [
-    makeLink("/volunteer/"),
-    makeLink("#main"),
-    makeLink("https://jericho.example/gallery/", "_self"),
-    makeLink("mailto:jerichostewardship@gmail.com"),
-    makeLink("tel:+15555550123"),
-  ];
-
-  runSiteScript(links);
-
-  assert.deepEqual(links.map((link) => link.target), ["", "", "_self", "", ""]);
-  assert.ok(links.every((link) => link.rels.size === 0));
-});
-
-test("gallery viewer updates image dimensions when changing photos", () => {
-  const image = {};
-  const caption = {};
+function galleryControls() {
   const listeners = {};
-  const previous = { addEventListener: (event, handler) => { listeners.previous = handler; } };
-  const next = { addEventListener: (event, handler) => { listeners.next = handler; } };
-  const photos = [
-    { dataset: { fullSrc: "/wide.jpg", width: "1200", height: "800", alt: "Wide" } },
-    { dataset: { fullSrc: "/tall.jpg", width: "600", height: "900", alt: "Tall" } },
-  ];
-  const album = { querySelectorAll: () => photos };
-  photos.forEach((photo) => { photo.closest = () => album; });
-  const list = {
-    querySelectorAll: () => [album],
-    addEventListener: (event, handler) => { listeners.open = handler; },
-  };
+  let selected = 1;
+  let focused;
+  const choices = [0, 1, 2].map((index) => ({
+    click: () => { selected = index; },
+    focus: () => { focused = index; },
+    set checked(value) { if (value) selected = index; },
+  }));
   const dialog = {
-    querySelector: (selector) => ({
-      ".viewer-image": image,
-      ".viewer-caption": caption,
-      ".viewer-prev": previous,
-      ".viewer-next": next,
-    })[selector],
-    showModal: () => {
-      assert.equal(image.width, 1200);
-      assert.equal(image.height, 800);
-      assert.equal(image.src, "/wide.jpg");
+    matches: (selector) => selector === ".photo-viewer",
+    querySelector: (selector) => {
+      if (selector === ".viewer-choice[checked]") return choices[1];
+      assert.equal(selector, ".viewer-choice:checked");
+      return choices[selected];
     },
-    addEventListener: () => {},
+    querySelectorAll: (selector) => {
+      assert.equal(selector, ".viewer-choice");
+      return choices;
+    },
   };
-  const document = {
-    querySelector: (selector) => ({
-      "#album-list": list,
-      "#photo-viewer": dialog,
-    })[selector] || null,
-    querySelectorAll: () => [],
+  vm.runInNewContext(script, {
+    document: {
+      addEventListener: (type, handler, capture) => {
+        if (type === "close") assert.equal(capture, true);
+        listeners[type] = handler;
+      },
+    },
+  });
+
+  function key(key, control = null, modifiers = {}) {
+    let prevented = false;
+    listeners.keydown({
+      key,
+      target: { closest: (selector) => selector === ".photo-viewer[open]" ? dialog : control },
+      preventDefault: () => { prevented = true; },
+      ...modifiers,
+    });
+    return prevented;
+  }
+  return {
+    choices,
+    key,
+    close: () => listeners.close({ target: dialog }),
+    selected: () => selected,
+    focused: () => focused,
   };
-  vm.runInNewContext(script, { document, window: { location: new URL(baseUrl) } });
+}
 
-  listeners.open({ target: { closest: () => photos[0] } });
-  listeners.next();
+test("gallery arrow keys move between photos without wrapping", () => {
+  const gallery = galleryControls();
+  assert.equal(gallery.key("ArrowRight"), true);
+  assert.equal(gallery.selected(), 2);
+  assert.equal(gallery.focused(), 2);
+  gallery.key("ArrowRight");
+  assert.equal(gallery.selected(), 2);
+  assert.equal(gallery.key("ArrowDown"), true);
+  assert.equal(gallery.selected(), 2);
+  gallery.key("ArrowUp");
+  assert.equal(gallery.selected(), 1);
+  assert.equal(gallery.focused(), 1);
+  gallery.key("ArrowLeft");
+  gallery.key("ArrowLeft");
+  assert.equal(gallery.selected(), 0);
+  assert.equal(gallery.key("ArrowUp"), true);
+  assert.equal(gallery.selected(), 0);
+  assert.equal(gallery.key("ArrowDown"), true);
+  assert.equal(gallery.selected(), 1);
+  assert.equal(gallery.key("ArrowRight", null, { altKey: true }), false);
+  assert.equal(gallery.selected(), 1);
+  assert.equal(gallery.key("ArrowRight", null, { target: { closest: () => null } }), false);
+  assert.equal(gallery.selected(), 1);
+});
 
-  assert.equal(image.width, 600);
-  assert.equal(image.height, 900);
-  assert.equal(image.src, "/tall.jpg");
-  assert.equal(previous.disabled, false);
-  assert.equal(next.disabled, true);
+test("closing the gallery viewer resets its initial photo", () => {
+  const gallery = galleryControls();
+  gallery.key("ArrowRight");
+  gallery.key("ArrowLeft");
+  gallery.key("ArrowLeft");
+  assert.equal(gallery.selected(), 0);
+  gallery.close();
+  assert.equal(gallery.selected(), 1);
 });
 
 test("gallery albums have valid dates in newest-first order", () => {
@@ -160,21 +147,62 @@ test("gallery photos do not inherit the following album's heading", () => {
   }
 });
 
-test("rendered gallery names photos distinctly and retains the homepage photos", (t) => {
+test("rendered pages provide static cards and gallery controls", (t) => {
   const destination = buildSite(t);
   const gallery = fs.readFileSync(path.join(destination, "gallery/index.html"), "utf8");
   const cards = [...gallery.matchAll(/<details class="album-card"[^>]*>([\s\S]*?)<\/details>/g)];
   assert.equal(cards.length, albums.length);
 
   for (const [index, card] of cards.entries()) {
-    const labels = [...card[1].matchAll(/<button class="photo-button"[^>]*\baria-label="([^"]*)"/g)]
-      .map((match) => match[1]);
-    assert.equal(labels.length, albums[index].photos.length, albums[index].title);
+    const album = albums[index];
+    const buttons = [...card[1].matchAll(/<button class="photo-button"[^>]*>/g)].map((match) => match[0]);
+    const labels = buttons.map((button) => button.match(/\baria-label="([^"]*)"/)[1]);
+    const originals = [...card[1].matchAll(/<a class="photo-original"[^>]*>/g)].map((match) => match[0]);
+    const dialogs = [...card[1].matchAll(/<dialog class="photo-viewer" id="([^"]+)"[^>]*>([\s\S]*?)<\/dialog>/g)];
+    assert.equal(labels.length, album.photos.length, album.title);
+    assert.equal(originals.length, album.photos.length, album.title);
+    originals.forEach((original) => assert.match(original, /\baria-label="Open image:/));
+    assert.equal(dialogs.length, album.photos.length, album.title);
     assert.equal(new Set(labels).size, labels.length, albums[index].title);
     labels.forEach((label, position) => {
       assert.match(label, new RegExp(`^View photo ${position + 1} of ${labels.length}: `));
+      const viewer = `viewer-${album.key}-${position + 1}`;
+      assert.ok(buttons[position].includes(`command="show-modal" commandfor="${viewer}"`));
+      assert.ok(originals[position].includes(`href="/preview${album.photos[position].full}"`));
+      assert.equal(dialogs[position][1], viewer);
+      const choices = [...dialogs[position][2].matchAll(/<input class="viewer-choice"[^>]*>/g)].map((match) => match[0]);
+      assert.equal(choices.length, album.photos.length, viewer);
+      const checked = choices.filter((choice) => /\schecked(?:=|\s|>)/.test(choice));
+      assert.equal(checked.length, 1, viewer);
+      assert.ok(checked[0].includes(`id="slide-${album.key}-${position + 1}-${position + 1}"`));
+      const images = [...dialogs[position][2].matchAll(/<img class="viewer-image"[^>]*>/g)].map((match) => match[0]);
+      assert.equal(images.length, album.photos.length, viewer);
+      assert.ok(images[position].includes(`src="/preview${album.photos[position].full}"`));
+      assert.ok(images[position].includes(`width="${album.photos[position].width}"`));
+      assert.ok(images[position].includes(`height="${album.photos[position].height}"`));
+      const choiceIds = new Set(choices.map((choice) => choice.match(/\bid="([^"]+)"/)[1]));
+      const controls = [...dialogs[position][2].matchAll(/<label class="viewer-(prev|next)" for="([^"]+)"([^>]*)>/g)];
+      assert.equal(controls.length, Math.max(0, (album.photos.length - 1) * 2), viewer);
+      for (const [, , targetId, attributes] of controls) {
+        assert.ok(choiceIds.has(targetId), `${viewer}: missing slide ${targetId}`);
+        assert.doesNotMatch(attributes, /\b(?:role|tabindex)=/, `${viewer}: labels must not imitate buttons`);
+      }
+      for (let slide = 0; slide < album.photos.length; slide++) {
+        const nextLabel = dialogs[position][2].match(new RegExp(`<label class="viewer-next" for="slide-${album.key}-${position + 1}-${slide + 2}"`));
+        const previousLabel = dialogs[position][2].match(new RegExp(`<label class="viewer-prev" for="slide-${album.key}-${position + 1}-${slide}"`));
+        assert.equal(Boolean(previousLabel), slide > 0, `${viewer}: previous control for slide ${slide + 1}`);
+        assert.equal(Boolean(nextLabel), slide < album.photos.length - 1, `${viewer}: next control for slide ${slide + 1}`);
+      }
     });
   }
+
+  for (const year of new Set(albums.map((album) => album.year))) {
+    const count = albums.filter((album) => album.year === year).length;
+    assert.ok(gallery.includes(`.gallery:has(#gallery-year option[value="${year}"]:checked) .album-card:not([data-year="${year}"])`));
+    assert.ok(gallery.includes(`<option value="${year}">${year} (${count} album${count === 1 ? "" : "s"})</option>`));
+    assert.equal([...gallery.matchAll(new RegExp(`<details class="album-card" data-year="${year}">`, "g"))].length, count);
+  }
+  assert.ok(gallery.includes('src="/preview/assets/gallery.js"'));
 
   const homepage = fs.readFileSync(path.join(destination, "index.html"), "utf8");
   const images = [...homepage.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
@@ -188,6 +216,44 @@ test("rendered gallery names photos distinctly and retains the homepage photos",
     assert.match(image, /\bheight="768"/);
     assert.match(image, /\balt="[^"]+"/);
     assert.ok(fs.existsSync(path.join(destination, source.slice(1))), `Missing asset ${source}`);
+  }
+
+  const nativePlants = fs.readFileSync(path.join(destination, "native-plants/index.html"), "utf8");
+  assert.match(nativePlants, /<a href="http:\/\/linnet\.geog\.ubc\.ca\/Atlas\/Atlas\.aspx\?sciname=Populus%20balsamifera"[^>]*>[\s\S]*?<img src="\/preview\/assets\/website\/2015\/08\/blackcottonwood-150x150\.jpg"[^>]*>[\s\S]*?<figcaption>Black Cottonwood<\/figcaption>/);
+  const invasivePlants = fs.readFileSync(path.join(destination, "invasive-plants/index.html"), "utf8");
+  assert.match(invasivePlants, /<figcaption>Japanese Knotweed\*<\/figcaption>/);
+  const directors = fs.readFileSync(path.join(destination, "board-of-directors/index.html"), "utf8");
+  const directorCards = [...directors.matchAll(/<section class="director-card">([\s\S]*?)<\/section>/g)].map((match) => match[1]);
+  assert.equal(directorCards.length, 9);
+  assert.match(directorCards[0], /<h2[^>]*>Susan Fisher<\/h2>/);
+  assert.match(directorCards[0], /third-generation Vancouverite/);
+
+  for (const [page, source, className, pattern] of [
+    ["native-plants/index.html", "native-plants.md", "plant-card", /\{% include plant-card\.html\b/g],
+    ["invasive-plants/index.html", "invasive-plants.md", "plant-card", /\{% include plant-card\.html\b/g],
+    ["board-of-directors/index.html", "board-of-directors.md", "director-card", /<section class="director-card"/g],
+  ]) {
+    const html = fs.readFileSync(path.join(destination, page), "utf8");
+    const markdown = fs.readFileSync(path.join(__dirname, "..", source), "utf8");
+    const count = [...markdown.matchAll(pattern)].length;
+    assert.ok(count > 0, source);
+    assert.equal([...html.matchAll(new RegExp(`class="${className}"`, "g"))].length, count, page);
+    assert.doesNotMatch(html, /assets\/gallery\.js/);
+    assert.doesNotMatch(html, /page-content--(?:plants|team)/);
+  }
+
+  const config = fs.readFileSync(path.join(__dirname, "../_config.yml"), "utf8");
+  const siteOrigin = new URL(config.match(/^url:\s*(\S+)/m)[1]).origin;
+  const pages = findHtmlFiles(destination);
+  assert.ok(pages.length > 0);
+  for (const file of pages) {
+    const html = fs.readFileSync(file, "utf8");
+    for (const [tag] of html.matchAll(/<a\b[^>]*>/g)) {
+      const href = tag.match(/\bhref="(https?:\/\/[^"]*)"/)?.[1];
+      if (!href || new URL(href.replaceAll("&amp;", "&")).origin === siteOrigin) continue;
+      assert.match(tag, /\btarget="_blank"/, file);
+      assert.match(tag, /\brel="[^"]*\bnoopener\b/, file);
+    }
   }
 });
 

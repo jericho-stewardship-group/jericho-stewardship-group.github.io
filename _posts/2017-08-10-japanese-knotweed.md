@@ -36,4 +36,4 @@ Instead of Japanese Knotweed to decorate your garden try these native and orname
 
 ------------------------------------------------------------------------
 
-Check out the Invasive Species Council of BC for more info [bcinvasives.ca](http://bcinvasives.ca/invasive-species/identify/invasive-plants/knotweed)
+Check out the Invasive Species Council of BC for more info [bcinvasives.ca](http://bcinvasives.ca/invasive-species/identify/invasive-plants/knotweed){: target="_blank" rel="noopener" }
