@@ -11,7 +11,8 @@
   lsof -nP -iTCP -sTCP:LISTEN
   ```
 
-  Check port 4000 specifically with `lsof -nP -iTCP:4000 -sTCP:LISTEN`.
+  Check the preview port specifically with
+  `lsof -nP -iTCP:"${PREVIEW_PORT:-4000}" -sTCP:LISTEN`.
   For each candidate PID, inspect its command with `ps -p <PID> -o pid,ppid,args`
   and its working directory with `lsof -a -p <PID> -d cwd`. These checks help find
   previews in other worktrees, including previews on ports other than 4000.
@@ -27,6 +28,12 @@
   ```bash
   export BUNDLE_PATH="$PWD/vendor/bundle"
   export BUNDLE_FROZEN=true
+  if [ "$(uname -s)" = Darwin ]; then
+    # Match native extensions to Ruby, including Intel Ruby on Apple Silicon.
+    ruby_arch=$(ruby -rrbconfig -e 'print RbConfig::CONFIG["host_cpu"]')
+    CONFIGURE_ARGS="${CONFIGURE_ARGS:-} --with-arch_flag='-arch $ruby_arch'"
+    export CONFIGURE_ARGS
+  fi
   (bundle check || bundle install --jobs 2) &&
     bundle exec jekyll build &&
     ./scripts/preview.sh
@@ -34,7 +41,8 @@
 
   Stop if dependency installation or compilation fails. Do not serve the source
   directory with a generic HTTP server; Jekyll must generate the HTML first.
-- Open `http://localhost:4000/` after Jekyll reports that the server is running.
+- After Jekyll reports that the server is running, open the URL that
+  `scripts/preview.sh` prints. The port comes from `PREVIEW_PORT` (default 4000).
   Confirm that the page responds before sharing the preview. Jekyll watches
   source changes; restart after changes to `_config.yml`.
 - Stop servers started for a temporary check when the check is complete. Leave
