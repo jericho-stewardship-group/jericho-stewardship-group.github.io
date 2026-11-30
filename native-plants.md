@@ -1,7 +1,6 @@
 ---
 title: "Native Plants"
 permalink: /native-plants/
-page_class: plants
 ---
 
 Despite its long history of disturbance, Jericho Park is home to a number of native plant species – some of them rare.
@@ -12,106 +11,67 @@ Below is a gallery of some of our native plant species, organized by trees, shru
 
 ## Trees
 
-[![]({{ '/assets/website/2015/08/douglasfir-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Pseudotsuga%20menziesii&redblue=Both&lifeform=1)
+<div class="plant-grid">
 
-Douglas Fir
+{% include plant-card.html image="/assets/website/2015/08/douglasfir-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Pseudotsuga%20menziesii&redblue=Both&lifeform=1" name="Douglas Fir" alt="" %}
 
-[![]({{ '/assets/website/2015/08/blackcottonwood-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Populus%20balsamifera)
+{% include plant-card.html image="/assets/website/2015/08/blackcottonwood-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Populus%20balsamifera" name="Black Cottonwood" alt="" %}
 
-Black Cottonwood
+{% include plant-card.html image="/assets/website/2015/08/vinemaple-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Acer%20circinatum" name="Vine Maple" alt="" %}
 
-[![]({{ '/assets/website/2015/08/vinemaple-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Acer%20circinatum)
+{% include plant-card.html image="/assets/website/2015/08/thu_pli_jko_westernRedCedar1small-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Thuja%20plicata" name="Western Red Cedar" alt="" %}
 
-Vine Maple
+{% include plant-card.html image="/assets/website/2015/08/ce-img_6604-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Oemleria%20cerasiformis" name="Indian Plum" alt="" %}
 
-[![]({{ '/assets/website/2015/08/thu_pli_jko_westernRedCedar1small-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Thuja%20plicata)
+{% include plant-card.html image="/assets/website/2015/08/bitter_cherry_001-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Prunus%20emarginata" name="Bitter Cherry" alt="" %}
 
-Western Red Cedar
+{% include plant-card.html image="/assets/website/2015/08/7732764_orig-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Alnus%20rubra" name="Red Alder" alt="" %}
 
-[![]({{ '/assets/website/2015/08/ce-img_6604-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Oemleria%20cerasiformis)
+{% include plant-card.html image="/assets/website/2015/08/BigLeafFull-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Acer%20macrophyllum" name="Big Leaf Maple" alt="" %}
 
-Indian Plum
+{% include plant-card.html image="/assets/website/2015/08/westernhemlock-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Tsuga%20heterophylla" name="Western Hemlock" alt="" %}
 
-[![]({{ '/assets/website/2015/08/bitter_cherry_001-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Prunus%20emarginata)
-
-Bitter Cherry
-
-[![]({{ '/assets/website/2015/08/7732764_orig-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Alnus%20rubra)
-
-Red Alder
-
-[![]({{ '/assets/website/2015/08/BigLeafFull-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Acer%20macrophyllum)
-
-Big Leaf Maple
-
-[![]({{ '/assets/website/2015/08/westernhemlock-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Tsuga%20heterophylla)
-
-Western Hemlock
+</div>
 
 ## Shrubs
 
-[![]({{ '/assets/website/2015/08/wild-rose-bush-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Rosa%20nutkana)
+<div class="plant-grid">
 
-Nootka Rose
+{% include plant-card.html image="/assets/website/2015/08/wild-rose-bush-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Rosa%20nutkana" name="Nootka Rose" alt="" %}
 
-[![]({{ '/assets/website/2015/08/trailing_blackberry-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Rubus%20ursinus)
+{% include plant-card.html image="/assets/website/2015/08/trailing_blackberry-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Rubus%20ursinus" name="Trailing Blackberry" alt="" %}
 
-Trailing Blackberry
+{% include plant-card.html image="/assets/website/2015/08/snowberries-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Symphoricarpos%20albus&redblue=Both&lifeform=4" name="Snowberry" alt="" %}
 
-[![]({{ '/assets/website/2015/08/snowberries-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Symphoricarpos%20albus&redblue=Both&lifeform=4)
+{% include plant-card.html image="/assets/website/2015/08/saskatoonberry_web1-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Amelanchier%20cusickii&redblue=Both&lifeform=4" name="Saskatoon Berry" alt="" %}
 
-Snowberry
+{% include plant-card.html image="/assets/website/2015/08/Salmonberry-Pictures-150x150.jpg" url="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Rubus%20spectabilis" name="Salmonberry" alt="" %}
 
-[![]({{ '/assets/website/2015/08/saskatoonberry_web1-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Amelanchier%20cusickii&redblue=Both&lifeform=4)
+{% include plant-card.html image="/assets/website/2015/08/Ribes-sanguinium-6-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Ribes%20sanguineum" name="Red Flowering Currant" alt="" %}
 
-Saskatoon Berry
+{% include plant-card.html image="/assets/website/2015/08/red-osier-dogwood-2560x1920-7-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Cornus%20stolonifera" name="Red Osier Dogwood" alt="" %}
 
-[![]({{ '/assets/website/2015/08/Salmonberry-Pictures-150x150.jpg' | relative_url }}){: width="150" height="150" }](https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Rubus%20spectabilis)
+{% include plant-card.html image="/assets/website/2015/08/OregonGrapes-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Mahonia%20nervosa&redblue=Both&lifeform=3" name="Oregon Grape" alt="" %}
 
-Salmonberry
+{% include plant-card.html image="/assets/website/2015/08/MockOrange_DSC03704p4-150x150.jpg" url="http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Philadelphus%20lewisii" name="Mock Orange" alt="" %}
 
-[![]({{ '/assets/website/2015/08/Ribes-sanguinium-6-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Ribes%20sanguineum)
-
-Red Flowering Currant
-
-[![]({{ '/assets/website/2015/08/red-osier-dogwood-2560x1920-7-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Cornus%20stolonifera)
-
-Red Osier Dogwood
-
-[![]({{ '/assets/website/2015/08/OregonGrapes-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Mahonia%20nervosa&redblue=Both&lifeform=3)
-
-Oregon Grape
-
-[![]({{ '/assets/website/2015/08/MockOrange_DSC03704p4-150x150.jpg' | relative_url }}){: width="150" height="150" }](http://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Philadelphus%20lewisii)
-
-Mock Orange
+</div>
 
 ## Wildflowers
 
-[![Fawn Lily]({{ '/assets/website/2021/02/DSCN0252-150x150.jpeg' | relative_url }}){: width="150" height="150" }](https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Erythronium%20oregonum&redblue=Both&lifeform=7)
+<div class="plant-grid">
 
-Fawn Lily
+{% include plant-card.html image="/assets/website/2021/02/DSCN0252-150x150.jpeg" url="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Erythronium%20oregonum&redblue=Both&lifeform=7" name="Fawn Lily" alt="Fawn Lily" %}
 
-[![Ocean Spray]({{ '/assets/website/2021/02/IMG_1498-150x150.jpeg' | relative_url }}){: width="150" height="150" }](https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Holodiscus%20discolor)
+{% include plant-card.html image="/assets/website/2021/02/IMG_1498-150x150.jpeg" url="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Holodiscus%20discolor" name="Ocean Spray" alt="Ocean Spray" %}
 
-Ocean Spray
+{% include plant-card.html image="/assets/website/2021/02/IMG_7451-150x150.jpg" url="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Fragaria%20virginiana" name="Wild Strawberry" alt="Wild Strawberry" %}
 
-[![Wild Strawberry]({{ '/assets/website/2021/02/IMG_7451-150x150.jpg' | relative_url }}){: width="150" height="150" }](https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Fragaria%20virginiana)
+{% include plant-card.html image="/assets/website/2021/02/IMG_7531-150x150.jpg" url="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Dicentra%20formosa" name="Bleeding Heart" alt="Bleeding Heart" %}
 
-Wild Strawberry
+{% include plant-card.html image="/assets/website/2021/02/P1080828-150x150.jpeg" url="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Fritillaria%20affinis" name="Checker Lily" alt="Checker Lily" %}
 
-[![Bleeding Heart]({{ '/assets/website/2021/02/IMG_7531-150x150.jpg' | relative_url }}){: width="150" height="150" }](https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Dicentra%20formosa)
+{% include plant-card.html image="/assets/website/2021/02/P1100105-150x150.jpeg" url="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Camassia%20quamash&redblue=Both&lifeform=7" name="Camas" alt="Camas" %}
 
-Bleeding Heart
-
-[![Checker Lily]({{ '/assets/website/2021/02/P1080828-150x150.jpeg' | relative_url }}){: width="150" height="150" }](https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Fritillaria%20affinis)
-
-Checker Lily
-
-[![Camas]({{ '/assets/website/2021/02/P1100105-150x150.jpeg' | relative_url }}){: width="150" height="150" }](https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Camassia%20quamash&redblue=Both&lifeform=7)
-
-Camas
-
-[![Nodding Onion - Allium Cernum]({{ '/assets/website/2021/02/P1490098-150x150.jpeg' | relative_url }}){: width="150" height="150" }](https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Allium%20cernuum)
-
-Nodding Onion
+{% include plant-card.html image="/assets/website/2021/02/P1490098-150x150.jpeg" url="https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Allium%20cernuum" name="Nodding Onion" alt="Nodding Onion - Allium Cernum" %}
+</div>
