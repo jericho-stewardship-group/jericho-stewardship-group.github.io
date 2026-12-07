@@ -4,7 +4,7 @@ permalink: /gallery/
 ---
 
 <p class="gallery-intro">Here are some photos of us at work, having fun, and some of the flora and fauna we observe in Jericho Park. If you have images of Jericho you would like to share, <a href="mailto:jerichostewardship@gmail.com">please email us</a>.</p>
-<p>If a thumbnail does not open, select <strong>Open image</strong> below it to view the full-size photo.</p>
+<p>If a thumbnail does not open, select <strong>Open image</strong> below it to view the full-size photo. In the photo viewer, swipe left or right to move between photos.</p>
 
 {% assign gallery_years = site.data.gallery.albums | map: "year" | uniq | sort | reverse %}
 {% comment %}Generate one selector per year because CSS cannot compare a selected value with data-year.{% endcomment %}
@@ -55,27 +55,29 @@ permalink: /gallery/
           <a class="photo-original" href="{{ photo.full | relative_url }}" aria-label="Open image: photo {{ forloop.index }} of {{ forloop.length }}: {{ photo.caption | default: album.title | escape }}">Open image</a>
           <dialog class="photo-viewer" id="viewer-{{ viewer_id }}" aria-label="{{ album.title | escape }} photo viewer" closedby="any">
             <form method="dialog">
-              <button class="viewer-close" type="submit" aria-label="Close photo viewer" autofocus>&times;</button>
+              <button class="viewer-close" type="submit" aria-label="Close photo viewer">&times;</button>
             </form>
             <div role="radiogroup" aria-label="Photos from {{ album.title | escape }}">
               {% comment %}Each thumbnail gets its own album slides so it opens on that photo without JavaScript; markup grows quadratically with album size.{% endcomment %}
               {% for slide in album.photos %}
-                <input class="viewer-choice" type="radio" name="viewer-{{ viewer_id }}" id="slide-{{ viewer_id }}-{{ forloop.index }}" aria-label="Photo {{ forloop.index }} of {{ forloop.length }}: {{ slide.caption | default: slide.alt | escape }}"{% if forloop.index == initial_photo %} checked{% endif %}>
-                <div class="viewer-panel">
-                  {% if forloop.first %}
-                  <span class="viewer-prev is-disabled" aria-hidden="true">&larr;</span>
-                  {% else %}
-                  <label class="viewer-prev" for="slide-{{ viewer_id }}-{{ forloop.index | minus: 1 }}" aria-label="Previous photo">&larr;</label>
-                  {% endif %}
-                  <figure>
-                    <img class="viewer-image" src="{{ slide.full | relative_url }}" width="{{ slide.width }}" height="{{ slide.height }}" alt="{{ slide.alt | escape }}" loading="lazy">
-                    <figcaption class="viewer-caption">{{ slide.caption | default: slide.alt | escape }}</figcaption>
-                  </figure>
-                  {% if forloop.last %}
-                  <span class="viewer-next is-disabled" aria-hidden="true">&rarr;</span>
-                  {% else %}
-                  <label class="viewer-next" for="slide-{{ viewer_id }}-{{ forloop.index | plus: 1 }}" aria-label="Next photo">&rarr;</label>
-                  {% endif %}
+                <div class="viewer-slide">
+                  <input class="viewer-choice" type="radio" name="viewer-{{ viewer_id }}" id="slide-{{ viewer_id }}-{{ forloop.index }}" aria-label="Photo {{ forloop.index }} of {{ forloop.length }}: {{ slide.caption | default: slide.alt | escape }}"{% if forloop.index == initial_photo %} checked autofocus{% endif %}>
+                  <div class="viewer-panel">
+                    {% if forloop.first %}
+                    <span class="viewer-prev is-disabled" aria-hidden="true">&larr;</span>
+                    {% else %}
+                    <label class="viewer-prev" for="slide-{{ viewer_id }}-{{ forloop.index | minus: 1 }}" aria-label="Previous photo">&larr;</label>
+                    {% endif %}
+                    <figure>
+                      <img class="viewer-image" src="{{ slide.full | relative_url }}" width="{{ slide.width }}" height="{{ slide.height }}" alt="{{ slide.alt | escape }}" loading="lazy">
+                      <figcaption class="viewer-caption">{{ slide.caption | default: slide.alt | escape }}</figcaption>
+                    </figure>
+                    {% if forloop.last %}
+                    <span class="viewer-next is-disabled" aria-hidden="true">&rarr;</span>
+                    {% else %}
+                    <label class="viewer-next" for="slide-{{ viewer_id }}-{{ forloop.index | plus: 1 }}" aria-label="Next photo">&rarr;</label>
+                    {% endif %}
+                  </div>
                 </div>
               {% endfor %}
             </div>

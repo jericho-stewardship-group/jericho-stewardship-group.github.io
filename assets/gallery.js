@@ -23,8 +23,7 @@ document.addEventListener("keydown", (event) => {
   event.preventDefault();
   if (next) {
     next.click();
-    // Keep focus on the active radio after its panel changes.
-    next.focus({ preventScroll: true });
+    next.focus();
   }
 });
 
