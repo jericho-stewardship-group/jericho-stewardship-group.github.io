@@ -310,9 +310,11 @@ test("rendered pages provide static cards and gallery controls", (t) => {
       assert.ok(originals[position].includes(`href="/preview${album.photos[position].full}"`));
       assert.equal(dialogs[position][1], viewer);
       const choices = [...dialogs[position][2].matchAll(/<input class="viewer-choice"[^>]*>/g)].map((match) => match[0]);
+      assert.equal([...dialogs[position][2].matchAll(/class="viewer-slide"/g)].length, album.photos.length, viewer);
       assert.equal(choices.length, album.photos.length, viewer);
       const checked = choices.filter((choice) => /\schecked(?:=|\s|>)/.test(choice));
       assert.equal(checked.length, 1, viewer);
+      assert.match(checked[0], /\sautofocus(?:=|\s|>)/);
       assert.ok(checked[0].includes(`id="slide-${album.key}-${position + 1}-${position + 1}"`));
       const images = [...dialogs[position][2].matchAll(/<img class="viewer-image"[^>]*>/g)].map((match) => match[0]);
       assert.equal(images.length, album.photos.length, viewer);
@@ -342,6 +344,8 @@ test("rendered pages provide static cards and gallery controls", (t) => {
     assert.equal([...gallery.matchAll(new RegExp(`<details class="album-card" id="album-\\d{4}-\\d{2}-\\d{2}" data-year="${year}">`, "g"))].length, count);
   }
   assert.ok(gallery.includes('src="/preview/assets/gallery.js"'));
+  const styles = fs.readFileSync(path.join(destination, "styles.css"), "utf8");
+  assert.match(styles, /\.photo-viewer \[role="radiogroup"\][\s\S]*?scroll-snap-type:\s*x mandatory;/);
 
   const homepage = fs.readFileSync(path.join(destination, "index.html"), "utf8");
   const images = [...homepage.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
